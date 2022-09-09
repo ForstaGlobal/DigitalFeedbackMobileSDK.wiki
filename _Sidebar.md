@@ -10,7 +10,7 @@
 * [Displaying a Survey](displaying-a-survey)
 
 ## Additional Topics
-* [Forsta Plus_Server](forsta-plus-server)
+* [Forsta Plus Server](forsta-plus-server)
 * [Program Lifecycle Monitoring](program-lifecycle-monitoring)
 * [Starting and Updating a Program](starting-and-updating-a-program)
 * [Advanced Trigger Control](advanced-trigger-control)

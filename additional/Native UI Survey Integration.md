@@ -661,7 +661,7 @@ SurveySDK.downloadSurvey(serverId: serverId, surveyId: surveyId) { (result, erro
 ```
 
 
-When the survey is ready, simply construct `SurveyFrameConfig` with the Forsta Server ID and Survey ID:
+When the survey is ready, simply construct `SurveyFrameConfig` with the Forsta Plus Server ID and Survey ID:
 
 ```kotlin
 // Android Example

@@ -15,7 +15,7 @@ This SDK package includes a sample app that demonstrates all core features and p
 ConfirmitServer.configureUK("<Client ID>", "<Client Secret>")
 ```
 
-For more details about configuration, read [Forsta Server](forsta-server)
+For more details about configuration, read [Forsta Plus Server](forsta-plus-server)
 
 **4.** Run application
 
@@ -40,6 +40,6 @@ pod install
 ConfirmitServer.configureUK(clientId: "<Client ID>", clientSecret: "<Client Secret>")
 ```
 
-For more details about configuration, read [Forsta Server](forsta-server)
+For more details about configuration, read [Forsta Plus Server](forsta-plus-server)
 
 **4.** Run application

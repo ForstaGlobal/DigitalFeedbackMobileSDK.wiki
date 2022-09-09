@@ -1,4 +1,4 @@
-Forsta Server is the core element that contains information about which Forsta Plus environment the surveys are hosted. To interact with the SDK, you will need to pass this Server ID to the SDK methods.
+Forsta Plus Server is the core element that contains information about which Forsta Plus environment the surveys are hosted. To interact with the SDK, you will need to pass this Server ID to the SDK methods.
 
 
 ### Multi Server Environments and Server ID

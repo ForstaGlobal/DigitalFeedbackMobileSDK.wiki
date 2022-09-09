@@ -17,7 +17,7 @@
 * [Native UI Survey Integration](native-ui-survey-integration)
 
 ## API References
-* [API - Kotlin](https://forstaglobal.github.io/DigitalFeedbackMobileSDK/kdoc/mobilesdk)
+* [API - Kotlin](https://forstaglobal.github.io/DigitalFeedbackMobileSDK/kdoc)
 * [API - Java](https://forstaglobal.github.io/DigitalFeedbackMobileSDK/javadoc)
 * [API - Swift](https://forstaglobal.github.io/DigitalFeedbackMobileSDK/swiftdoc)
 

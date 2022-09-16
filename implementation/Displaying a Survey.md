@@ -85,6 +85,34 @@ func onWebSurveyStart(surveyWebView: SurveyWebViewController) {
 }
 ``` 
 
+#### Detecting survey completion
+
+This provides a way to detect survey completion for an existing WebView implementation.
+
+```kotlin
+// Android
+// SDK provides extension method
+yourWebView.enableSurveyAutoDismiss {
+    // implement your on close logic
+}
+```
+
+```swift
+// iOS
+let config = WKWebViewConfiguration()
+let contentController = WKUserContentController()
+contentController.enableSurveyAutoDismiss(callback: self)
+config.userContentController = contentController
+yourWebView = WKWebView(frame: .zero, configuration: config)
+
+// Implement protocol
+extension YourController: SurveyWebViewCallback {
+  public func onSurveyClosed() {
+    // implement your on close logic
+  }
+}
+```
+
 ### Native Rendered Survey
 
 The SDK provides a survey engine and full APIs to display surveys natively within your app allowing for a tightly integrated in-app experience.

@@ -23,6 +23,7 @@ For convenience, the SDK provides the following `ConfirmitServer` objects as def
 - Australia: `AUSTRALIA`
 - Germany: `GERMANY`
 - Canada: `CANADA`
+- HX Platform: `HX_PLATFORM`
 
 
 ### On-Premise Environments

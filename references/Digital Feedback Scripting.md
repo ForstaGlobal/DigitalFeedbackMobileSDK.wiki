@@ -118,6 +118,93 @@ ctx.events.on(EventName.AppForeground, function(data) {
 })
 ```
 
+## Journey Tracking
+_Available: 3.9.0+_
+
+Journey Tracking provides a way to track user journeys with the app. This information can be logged to a SmartHub Custom Data Table and can also be used to trigger a survey.
+
+### Defining a Journey
+
+```javascript
+// Example
+var hubId = 124;
+var journeyName = "BookingJourney";
+var customTableName = "BookingJourneyLog";
+ctx.journey.start(hubId, journeyName, customTableName)
+    .add("BookingStarted")
+    .add("Schedule")
+    .add("BookingEnd")
+    .build();
+```
+
+### Listen for Journey Events
+
+This function is called for every app call of `TriggerSDK.addJourneyLog(data)` and provides an opportunity to adjust incoming event data.
+
+```javascript
+// Example
+ctx.events.onJourneyLog(function(data) {  
+  var userId = data["userId"];
+  var eventName = data["eventName"];
+
+  // edit and adjust incoming event data
+  ...
+  // record this journey event
+  ctx.journey.record(userId, eventName, data);
+});
+```
+
+### Journey Completion
+
+A journey ends when the `postJourneyEventName` is received.  
+Check `isDropOff()` to determine if journey was completed or abandoned.
+
+```javascript
+// Example
+ctx.events.onJourneyEnd(function(journey, postJourneyEventName) {
+  // should match columns from CustomTable Scheme
+  var serverRecord = {
+    rowId: journey.rowId,
+    completed: journey.completed,
+    userId: journey.userId,
+    journeyStartEvent: journey.getStart().name,
+    journeyLastEvent: journey.getLast().name,
+    postJourneyEvent: postJourneyEventName,
+    journeyDuration: journey.getDuration(),
+    journeyDropOff: journey.isDropOff(),
+    platform: ctx.getDeviceInfo().platform,
+    osVersion: ctx.getDeviceInfo().os 
+    // additional custom data can also be stored as defined within SmartHub custom data table...
+  };
+
+  // send completed journey to Hub customdata table
+  // note: this doesn't send directly to server but queues within SDK storage for optimized transport
+  ctx.journey.send(journey.customTableName, serverRecord);
+}
+```
+```javascript
+// Journey Properties
+interface Journey {
+  name: string;
+  events: JouneyEvent[];
+  rowId: string;
+  userId: string;
+  completed: Date;
+
+  getStart(): JourneyEvent; // get first event
+  getLast(): JourneyEvent; // get last event as part of the journey
+  getDuration(): number; // sum of all the events in seconds
+  isDropOff(): boolean; // was the journey abandoned
+}
+
+interface JourneyEvent {
+  name: string;
+  triggered: Date;
+  data: JSObject;
+  
+  sincePreviousEvent(): number; // In-seconds
+}
+```
 
 ## Contact Frequency Rules
 

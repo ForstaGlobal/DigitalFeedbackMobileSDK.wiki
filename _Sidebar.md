@@ -6,6 +6,7 @@
 * [Initializing the SDK](initializing-the-sdk)
 * [Download a Program](download-a-program)
 * [Sending App Events](sending-app-events)
+* [Sending Journey Log](sending-journey-log)
 * [Survey Triggering](survey-triggering)
 * [Displaying a Survey](displaying-a-survey)
 

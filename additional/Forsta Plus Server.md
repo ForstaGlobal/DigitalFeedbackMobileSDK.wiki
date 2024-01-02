@@ -16,14 +16,12 @@ val serverId = ConfirmitServer.UK.serverId
 
 ### Forsta Plus Production Environments
 
-For convenience, the SDK provides the following `ConfirmitServer` objects as default servers.
+For convenience, the SDK provides the `ConfirmitServer` objects as default servers.
 
+eg)
 - US: `US` 
 - Euro: `UK`
-- Australia: `AUSTRALIA`
-- Germany: `GERMANY`
-- Canada: `CANADA`
-- HX Platform: `HX_PLATFORM`
+- ...
 
 
 ### On-Premise Environments

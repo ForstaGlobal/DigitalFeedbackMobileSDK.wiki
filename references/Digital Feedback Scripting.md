@@ -87,7 +87,7 @@ _Available: 3.2.0+_
 This event will be triggered after all scenarios are loaded in the system.
 
 ```javascript 
-ctx.onStart.on(callback: () => void)
+ctx.onStart(callback: () => void)
 ```
 
 ```javascript
@@ -231,9 +231,11 @@ ResultObject = {
     error: string
 }
 
+/*
 Checking Contact Frequency Rule communicates with server to receive the latest status.
 For this reason, as separate receiver event is required to obtain the result and allow an action to be taken.
 (this is a very light and quick request but the timing can vary due to unknown mobile device connection)
+*/
 
 // Event to receive the result of the `checkCFR()` request
 ctx.onCFR(surveyID: string, callback: (result: ResultObject, data: JSObject = {}) => void)
@@ -271,10 +273,10 @@ Program Variables are stored locally on device and are shared between scenarios.
 
 ```javascript
 ctx.set(key: string, value: any)
-ctx.getInt(value: any, defaultValue: number = 0) // - Parsed to integer
-ctx.getString(value: any, defaultValue: string = "")
-ctx.getDate(value: any, defaultValue: Date = new Date())
-ctx.getNumber(value: any, defaultValue: number = 0.0)
+ctx.getInt(key: string, defaultValue: number = 0) // - Parsed to integer
+ctx.getString(key: string, defaultValue: string = "")
+ctx.getDate(key: string, defaultValue: Date = new Date())
+ctx.getNumber(key: string, defaultValue: number = 0.0)
 ```
 
 ```javascript

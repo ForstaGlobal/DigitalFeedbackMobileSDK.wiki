@@ -269,21 +269,44 @@ ctx.onCFR(surveyId, function(result, data) {
 
 ### Program Variables
 
-Program Variables are stored locally on device and are shared between scenarios.
+Program Variables are stored locally on device and are shared between scenarios. If a value doesn't exist for the key, the functions will return null.
 
 ```javascript
 ctx.set(key: string, value: any)
-ctx.getInt(key: string, defaultValue: number = 0) // - Parsed to integer
-ctx.getString(key: string, defaultValue: string = "")
-ctx.getDate(key: string, defaultValue: Date = new Date())
-ctx.getNumber(key: string, defaultValue: number = 0.0)
+ctx.getBool(key: string, defaultValue: boolean?): boolean | null
+ctx.getInt(key: string, defaultValue: number?): number | null  // - Parsed to integer
+ctx.getString(key: string, defaultValue: string?): string | null
+ctx.getDate(key: string, defaultValue: Date?): Date | null
+ctx.getNumber(key: string, defaultValue: number?): number | null
+ctx.getAll(): { [key: string] : string }
 ```
+
+With default value
+```javascript
+// Example
+var variableKey = "currentCount";
+ctx.events.on("<My Event Name>", function(data) {
+    var currentCount = ctx.getInt(variableKey, 0);
+    if(currentCount > 10) {
+        ctx.startSurvey("<Survey ID>");
+        ctx.set("currentCount", 0);
+    } else {
+        ctx.set("currentCount", currentCount + 1);
+    }
+})
+```
+
+Without default value but check for null
 
 ```javascript
 // Example
 var variableKey = "currentCount";
 ctx.events.on("<My Event Name>", function(data) {
     var currentCount = ctx.getInt(variableKey);
+    if (currentCount == null) {
+        ctx.set(variableKey, 0);
+    }
+
     if(currentCount > 10) {
         ctx.startSurvey("<Survey ID>");
         ctx.set("currentCount", 0);

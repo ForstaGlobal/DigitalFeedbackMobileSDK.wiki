@@ -618,49 +618,6 @@ val surveys = SurveySDK.getSurveyList()
 ```
 
 
-## Load / Start Survey Without Trigger
-
-To load the survey, the SDK needs to download the survey package from server.
-
-#### Android
-
-```kotlin
-// Using Kotlin Coroutines
-
-// - Your Forsta Plus server
-val serverId = ConfirmitServer.UK.serverId
-// - Your survey / project ID
-val surveyId = "<Survey ID - p00000000>"
-// - Proceed download
-val result = SurveySDK.downloadSurveyAsync(serverId, surveyId).await()
-if (result.result) {
-    // Your survey is ready to use!
-} else {
-    // Survey package download failed
-}
-
-// NOTE: SDK also provides synchronous method
-SurveySDK.downloadSurvey(serverId, surveyId)
-```
-
-#### iOS
-
-```swift
-// - Your Forsta Plus server
-let serverId = ConfirmitServer.us.serverId
-// - Your survey / project ID
-let surveyId = "<Survey ID - p00000000>"
-// - Proceed download
-SurveySDK.downloadSurvey(serverId: serverId, surveyId: surveyId) { (result, error) in
-    if(result) {
-        // Your survey is ready to use!
-    } else {
-        // Survey package download failed
-    }
-}
-```
-
-
 When the survey is ready, simply construct `SurveyFrameConfig` with the Forsta Plus Server ID and Survey ID:
 
 ```kotlin

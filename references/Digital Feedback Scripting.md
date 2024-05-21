@@ -273,12 +273,14 @@ Program Variables are stored locally on device and are shared between scenarios.
 
 ```javascript
 ctx.set(key: string, value: any)
-ctx.getBool(key: string, defaultValue: boolean?): boolean | null
-ctx.getInt(key: string, defaultValue: number?): number | null  // - Parsed to integer
+ctx.getInt(key: string, defaultValue: number?): number | null
 ctx.getString(key: string, defaultValue: string?): string | null
 ctx.getDate(key: string, defaultValue: Date?): Date | null
 ctx.getNumber(key: string, defaultValue: number?): number | null
+
+// Available: 3.12.0+
 ctx.getAll(): { [key: string] : string }
+ctx.getBool(key: string, defaultValue: boolean?): boolean | null
 ```
 
 With default value

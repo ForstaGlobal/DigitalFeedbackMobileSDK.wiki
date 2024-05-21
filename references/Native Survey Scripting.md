@@ -30,10 +30,14 @@ GetSDKDeviceInfo(): {
 }
 ```
 
-### Custom Data
+### QueryString / Custom Data
 
 ```javascript
 GetCustomData(key: string): string
+
+// Available: 3.12.0+
+Request.QueryString: string
+Request.QueryString.item(key: string): string
 ```
 
 ### Triggering 

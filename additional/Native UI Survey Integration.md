@@ -588,7 +588,7 @@ config.respondentValues = valueMap
 
 ### Pass Custom Data
 
-Custom Data can be passed from the Digital Feedback scenario and accessed within the survey using the `GetCustomData` scripting function. Unlike respondent values, these values will not be saved to the respondent database.
+Custom Data can be passed from the Digital Feedback scenario and accessed within the survey using the `Request.QueryString.item()` scripting function. Unlike respondent values, these values will not be saved to the respondent database.
 
 ```kotlin
 // Android Example

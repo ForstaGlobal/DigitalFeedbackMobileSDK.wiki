@@ -19,7 +19,6 @@ For more details about configuration, read [Forsta Plus Server](forsta-plus-serv
 
 **4.** Run application
 
-
 ### iOS
 
 > SDK requires Cocoapod 1.10.0 or greater as dependency management tool
@@ -43,3 +42,7 @@ ConfirmitServer.configureUK(clientId: "<Client ID>", clientSecret: "<Client Secr
 For more details about configuration, read [Forsta Plus Server](forsta-plus-server)
 
 **4.** Run application
+
+### React Native
+
+For React Native sample app, read [Run React Native App](run-react-native-app)

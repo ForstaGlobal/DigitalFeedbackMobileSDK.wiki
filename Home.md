@@ -12,14 +12,14 @@ ctx.events.on("onFeedbackButton", function(data) {
     ctx.startWebSurvey("p123456789", {});
 });
 ```
-
-#### React-Native
- For React Native implementation, please check [React Native App](react-native-app)
  
 ### App Implementation 
 
 > NOTE: The SDK must first be initialized, see [Initializing the SDK](initializing-the-sdk)
 
+#### React-Native
+
+For React Native implementation, please check [Run React Native App](run-react-native-app)
 
 #### Android
 

@@ -1,19 +1,54 @@
-## Quick Sample
+# Digital Feedback and Mobile SDK
 
-The following is a sample implementation showing all code required to trigger a survey when a feedback button is tapped in your app.
+## Digital Feedback
+- Web console to define when surveys should be triggered
+- Setup as a "Program" containing one or more "scenarios"
+- A scenario contains triggering logic
 
-#### Digital Feedback program 
+Learn more about [Digital Feedback](https://forstadigitalfeedback.zendesk.com/hc/en-us)
 
-Digital Feedback scenarios are modified directly on the Forsta Plus web application at any time, no app code changes are required to change triggering rules or target survey.
+## Mobile SDK
+- Mobile app library (iOS and Android)
+- Can display web/online surveys or native in-app surveys
+- Relies on programs created in Digital Feedback
 
+### How the Mobile SDK works...
+Once the SDK is implemented in the mobile app:
+- When the app is opened, the SDK downloads all Digital Feedback scenarios enabled for the program
+  - All code not within an event will execute immediately
+  - e.g. `sdk().downloadSurvey()` will download the survey metadata
+- The SDK begins listening for app events
+
+The SDK automatically downloads the latest published Digital Feedback program so no app code changes are required to change triggering rules or target survey.
+
+## Quick Example: Show a web survey when user taps the Feedback button
+
+In your mobile app code, send an event to the SDK
+```kotlin
+fun onButtonClick() {
+    TriggerSDK.notifyEvent(serverId, programKey, "onFeedbackButton")
+}
+```
+The Mobile SDK has downloaded the Digital Feedback program that contains an event configured to listen for this event name
 ```javascript
 var ctx = sdk();
 ctx.events.on("onFeedbackButton", function(data) {
     ctx.startWebSurvey("p123456789", {});
 });
 ```
- 
-### App Implementation 
+In this simple example, the SDK scenario triggers to `startWebSurvey()` which will trigger the callback defined in your application
+```kotlin
+class MyMainFragment : Fragment(), ProgramCallback {
+    override fun onWebSurveyStart(fragment: SurveyWebViewFragment) {
+        val activity = this.requireActivity()
+        fragment.show(activity.supportFragmentManager, "SurveyWebViewFragment")
+    }
+    // + other required callback events
+}
+```
+This displays the survey using a webview.
+
+# App Implementation 
 
 > NOTE: The SDK must first be initialized, see [Initializing the SDK](initializing-the-sdk)
 

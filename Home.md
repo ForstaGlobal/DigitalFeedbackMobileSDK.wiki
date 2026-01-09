@@ -1,5 +1,7 @@
 # Digital Feedback and Mobile SDK
 
+The following documentation is provided to assist with implementing the Mobile SDK within your app.  It is intended for a mobile app developer audience.
+
 ## Digital Feedback
 - Web console to define when surveys should be triggered
 - Setup as a "Program" containing one or more "scenarios"
@@ -12,16 +14,18 @@ Learn more about [Digital Feedback](https://forstadigitalfeedback.zendesk.com/hc
 - Can display web/online surveys or native in-app surveys
 - Relies on programs created in Digital Feedback
 
+Learn more about the [Mobile SDK](https://forstadigitalfeedback.zendesk.com/hc/en-us/articles/4412208286619-About-Mobile-SDK)
+
 ### How the Mobile SDK works...
 Once the SDK is implemented in the mobile app:
 - When the app is opened, the SDK downloads all Digital Feedback scenarios enabled for the program
-  - All code not within an event will execute immediately
+- All code not within an event will execute immediately
   - e.g. `sdk().downloadSurvey()` will download the survey metadata
 - The SDK begins listening for app events
 
-The SDK automatically downloads the latest published Digital Feedback program so no app code changes are required to change triggering rules or target survey.
+The SDK automatically downloads the latest published Digital Feedback program so **no app code changes are required to change triggering rules or target survey**.
 
-## Quick Example: Show a web survey when user taps the Feedback button
+## Quick Example: Show a survey when user taps the Feedback button in your app
 
 In your mobile app code, send an event to the SDK
 ```kotlin
@@ -50,13 +54,13 @@ This displays the survey using a webview.
 
 # App Implementation 
 
-> NOTE: The SDK must first be initialized, see [Initializing the SDK](initializing-the-sdk)
+The SDK must first be initialized, see [Initializing the SDK](initializing-the-sdk)
 
-#### React-Native
+## React-Native
 
 For React Native implementation, please check [Run React Native App](run-react-native-app)
 
-#### Android
+## Android
 
 Define which server you are using and Digital Feedback program to use:
 
@@ -94,7 +98,7 @@ class MyMainFragment : Fragment(), ProgramCallback {
 }
 ```
 
-#### iOS
+## iOS
 
 Define which server you are using and Digital Feedback program to use:
 
@@ -130,6 +134,7 @@ class MyMainController: UIViewController, ProgramCallback {
     // + other required callback events
 }
 ```
+# Additional Implementation Information
 
 [Extended samples](sample) showing all available events.
 

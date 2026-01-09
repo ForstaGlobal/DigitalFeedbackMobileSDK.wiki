@@ -1,5 +1,3 @@
-## Quick Sample - Android
-
 ```kotlin
 class MySurveyFragment : Fragment(), SurveyFrameLifecycleListener, ProgramCallback, View.OnClickListener {
 
@@ -86,7 +84,7 @@ class MySurveyFragment : Fragment(), SurveyFrameLifecycleListener, ProgramCallba
     override fun onSurveyStart(config: SurveyFrameConfig) {
         surveyFrame.load(config)
         surveyFrame.start()
-    }
+    } 
 
     override fun onAppFeedback(triggerInfo: TriggerInfo, data: Map<String, String?>) {
         // When AppFeedback action triggered

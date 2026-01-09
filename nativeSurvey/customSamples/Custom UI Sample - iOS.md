@@ -1,5 +1,3 @@
-## Quick Sample - iOS
-
 ```swift
 class ViewController: UIViewController {
     private var surveyFrame: SurveyFrame!

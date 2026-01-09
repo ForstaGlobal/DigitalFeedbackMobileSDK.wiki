@@ -19,9 +19,17 @@
 
 ## Native UI Survey Integration
 * [Native UI Survey Integration](native-ui-survey-integration)
-* [Quick Sample - iOS](quick-sample---ios)
-* [Quick Sample - Android](quick-sample---android)
-* [Quick Sample - React Native](quick-sample---react-native)
+* [Built-In UI Components](built-in-ui-components)
+  * [SdkDialog](sdkdialog)
+  * [SdkQuestionInfoView](sdkquestioninfoview)
+  * [SdkQuestionMultiView](sdkquestionmultiview)
+  * [SdkQuestionNumericView](sdkquestionnumericview)
+  * [SdkQuestionSingleView](sdkquestionsingleview)
+  * [SdkQuestionTextView](sdkquestiontextview)
+* [Build Your Own UI Components](native-ui-survey-integration)
+  * [Custom UI Sample - iOS](custom-ui-sample---ios)
+  * [Custom UI Sample - Android](custom-ui-sample---android)
+  * [Custom UI Sample - React Native](custom-ui-sample---react-native)
 
 ## API References
 * [API - Kotlin](https://forstaglobal.github.io/DigitalFeedbackMobileSDK/kdoc)

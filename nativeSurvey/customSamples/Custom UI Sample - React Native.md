@@ -1,5 +1,3 @@
-## Quick Sample - React Native
-
 ```javascript
 const HomeView = () => {
     const [dialogHidden, setDialogHidden] = useState(true);

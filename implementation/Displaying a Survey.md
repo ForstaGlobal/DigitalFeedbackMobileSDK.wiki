@@ -113,6 +113,102 @@ extension YourController: SurveyWebViewCallback {
 }
 ```
 
+#### Detecting survey completion / cancelation within Digital Feedback Program script
+
+_Available: 4.0.3+_
+
+If your app uses the built-in `SurveyWebViewFragment` / `SurveyWebViewController`, the SDK automatically
+sends the following events to your program script:
+
+- `EventName.onWebViewSurveyCompleted`
+- `EventName.onWebViewSurveyCanceled`
+
+If your app uses a custom WebView, you must send these events yourself as shown below.
+
+##### Access survey information
+
+Sending either event requires the survey's `serverId`, `programKey` and `projectId`. These are available on
+the fragment / controller handed to you in `onWebSurveyStart`, so capture them there.
+
+```kotlin
+// Android
+override fun onWebSurveyStart(fragment: SurveyWebViewFragment) {
+    val serverId = fragment.serverId
+    val programKey = fragment.programKey
+    val projectId = fragment.projectId
+}
+```
+
+```swift
+// iOS
+func onWebSurveyStart(surveyWebView: SurveyWebViewController) {
+    // Keep a reference to the controller, or just to these three values
+    self.serverId = surveyWebView.serverId
+    self.programKey = surveyWebView.programKey
+    self.projectId = surveyWebView.projectId
+}
+```
+
+##### Completion event
+
+Send this notification from the code that runs when a survey is completed.
+
+```kotlin
+// Android
+override fun onWebSurveyStart(fragment: SurveyWebViewFragment) {
+    yourWebView.enableSurveyAutoDismiss {
+        // implement your on close logic
+        TriggerSDK.notifyEvent(
+            fragment.serverId,
+            fragment.programKey,
+            "__onWebViewSurveyCompleted",
+            mutableMapOf("projectId" to fragment.projectId)
+        )
+    }
+}
+```
+
+```swift
+// iOS
+extension YourService: SurveyWebViewCallback {
+    func onSurveyClosed() {
+        // implement your on close logic
+        TriggerSDK.notifyEvent(
+            serverId: serverId,
+            programKey: programKey,
+            event: "__onWebViewSurveyCompleted",
+            data: ["projectId": projectId]
+        )
+    }
+}
+```
+
+##### Cancelation event
+
+Send this notification from the code that runs when a survey is dismissed without being completed, for
+example your close button or back press handler.
+
+```kotlin
+// Android
+TriggerSDK.notifyEvent(
+    serverId,
+    programKey,
+    "__onWebViewSurveyCanceled",
+    mutableMapOf("projectId" to projectId)
+)
+```
+
+```swift
+// iOS
+TriggerSDK.notifyEvent(
+    serverId: serverId,
+    programKey: programKey,
+    event: "__onWebViewSurveyCanceled",
+    data: ["projectId": projectId]
+)
+```
+
+
 ### Native Rendered Survey
 
 The SDK provides a survey engine and full APIs to display surveys natively within your app allowing for a tightly integrated in-app experience.

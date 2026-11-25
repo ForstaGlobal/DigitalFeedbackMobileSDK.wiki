@@ -2,6 +2,16 @@
 
 The following documentation is provided to assist with implementing the Mobile SDK within your app.  It is intended for a mobile app developer audience.
 
+## ⚠️ CocoaPods distribution is ending (iOS)
+
+> **The CocoaPods trunk becomes permanently read-only on December 2, 2026. After that date, no new versions of `ConfirmitMobileSDK` can be published to CocoaPods.**
+>
+> - Versions already published to CocoaPods will still install, but they will **not receive updates or fixes**.
+> - New SDK releases will be available **only through Swift Package Manager** (`https://github.com/ForstaGlobal/DigitalFeedbackMobileSDK.git`).
+> - **Action required:** If you install the SDK with CocoaPods, please migrate to Swift Package Manager.
+>
+> More details: [CocoaPods Specs Repo announcement](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)
+
 ## Digital Feedback
 - Web console to define when surveys should be triggered
 - Setup as a "Program" containing one or more "scenarios"

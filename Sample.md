@@ -70,6 +70,15 @@ class MyMainFragment : Fragment(), ProgramCallback {
         override fun onWebViewSurveyQuit(serverId: String, projectId: String) {
             // When survey is quit / canceled
         }
+
+        override fun onWebViewError(serverId: String, projectId: String, view: WebView, request: WebResourceRequest, error: WebResourceErrorCompat) {
+             // When WebView fails to process web resources
+        }
+
+        override fun onWebViewIntercept(serverId: String, projectId: String, view: WebView, url: String): Boolean {
+            // When WebView overrides url, return true for custom interception 
+            return false
+        }
     }
 }
 ```
@@ -83,13 +92,22 @@ let serverId = ConfirmitServer.uk.serverId
 // - Your Digital Feedback program key
 let programKey = "<Program Key>"
 
-// - Proceed download
+// - Proceed download with completion
 TriggerSDK.download(serverId: serverId, programKey: programKey) { (result, error) in
     if result {
         // Your Digital Feedback program is started!
     } else {
         // Digital Feedback program download failed
         // Tip: a possible reason is that your program contains scripting errors
+    }
+}
+
+// NOTE: SDK also provides synchronous method
+Task {
+    do {
+        await TriggerSDK.download(serverId: serverId, programKey: programKey)
+    } catch {
+        // handle error
     }
 }
 ```
@@ -138,6 +156,15 @@ extension MyMainController: SurveyWebViewControllerDelegate {
 
   func onWebViewSurveyQuit(serverId: String, projectId: String) {
     // When survey is quit / canceled
+  }
+ 
+  func onWebViewError(serverId: String, projectId: String, webview: WKWebView, error: Error) {
+    // When WebView fails to process web resources
+  }
+  
+  func onWebViewIntercept(serverId: String, projectId: String, webview: WKWebView, decidePolicyFor navigationAction: WKNavigationAction) -> WKNavigationActionPolicy? {
+    // When WebView overrides url, return a WKNavigationActionPolicy for custom interception
+    return nil
   }
 }
 ```

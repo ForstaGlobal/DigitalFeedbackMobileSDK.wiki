@@ -108,6 +108,11 @@ EventName.AppFeedback
 // Available: 3.3.0+ 
 EventName.BeaconEnter
 EventName.BeaconExit
+
+// Avilable:  4.0.3+
+EventName.onWebViewSurveyCompleted
+EventName.onWebViewSurveyCanceled
+
 ```
 
 
@@ -117,6 +122,7 @@ ctx.events.on(EventName.AppForeground, function(data) {
     ...
 })
 ```
+
 
 ## Journey Tracking
 _Available: 3.9.0+_
@@ -398,3 +404,4 @@ data['uuid'] = beaconInfo.uuid;
 data['major'] = beaconInfo.major;
 data['minor'] = beaconInfo.minor;
 ```
+

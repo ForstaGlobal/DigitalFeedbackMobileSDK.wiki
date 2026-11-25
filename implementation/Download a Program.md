@@ -39,13 +39,22 @@ let serverId = ConfirmitServer.uk.serverId
 // - Your Digital Feedback program key
 let programKey = "<Program Key>"
 
-// - Proceed download
+// - Proceed download with completion
 TriggerSDK.download(serverId: serverId, programKey: programKey) { (result, error) in
     if result {
         // Your Digital Feedback program is started!
     } else {
         // Digital Feedback program download failed
         // Tip: a possible reason is that your program contains scripting errors
+    }
+}
+
+// NOTE: SDK also provides synchronous method
+Task {
+    do {
+        await TriggerSDK.download(serverId: serverId, programKey: programKey)
+    } catch {
+        // handle error
     }
 }
 ```
